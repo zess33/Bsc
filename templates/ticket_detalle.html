@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Ticket {{ ticket.id }} | Mega Escalaciones CCN{% endblock %}
+{% block content %}
+<div class="card" style="max-width:800px; margin:0 auto;">
+    <h2>Ticket #{{ ticket.id }}</h2>
+    <p><strong>Creado por:</strong> {{ ticket.creador_nombre }} ({{ ticket.creador_email }})</p>
+    <form method="post">
+        <label for="estatus">Estatus</label>
+        <select id="estatus" name="estatus" {% if not editable %}disabled{% endif %}>
+            {% for clave, nombre in estatus_opciones %}
+            <option value="{{ clave }}" {% if ticket.estatus == clave %}selected{% endif %}>{{ nombre }}</option>
+            {% endfor %}
+        </select>
+        <label for="fecha_agenda">Fecha agenda</label>
+        <input type="date" id="fecha_agenda" name="fecha_agenda" value="{{ ticket.fecha_agenda|default('', true) }}" {% if not editable %}disabled{% endif %}>
+        <label for="ult_llamada_fecha">Última llamada (fecha)</label>
+        <input type="date" id="ult_llamada_fecha" name="ult_llamada_fecha" value="{{ ticket.ult_llamada_fecha|default('', true) }}" {% if not editable %}disabled{% endif %}>
+        <label for="ult_llamada_hora">Última llamada (hora)</label>
+        <input type="time" id="ult_llamada_hora" name="ult_llamada_hora" value="{{ ticket.ult_llamada_hora|default('', true) }}" {% if not editable %}disabled{% endif %}>
+        <label for="agendas_incumplidas">Agendas incumplidas</label>
+        <input type="number" id="agendas_incumplidas" name="agendas_incumplidas" value="{{ ticket.agendas_incumplidas or 0 }}" min="0" {% if not editable %}disabled{% endif %}>
+        <label for="fecha_orden_trabajo">Fecha orden de trabajo</label>
+        <input type="date" id="fecha_orden_trabajo" name="fecha_orden_trabajo" value="{{ ticket.fecha_orden_trabajo|default('', true) }}" {% if not editable %}disabled{% endif %}>
+        <label for="num_llamadas_cliente">Número de llamadas al cliente</label>
+        <input type="number" id="num_llamadas_cliente" name="num_llamadas_cliente" value="{{ ticket.num_llamadas_cliente or 0 }}" min="0" {% if not editable %}disabled{% endif %}>
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" {% if not editable %}disabled{% endif %}>{{ ticket.observaciones or '' }}</textarea>
+        {% if editable %}
+        <button type="submit">Guardar</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Pendientes | Mega Escalaciones CCN{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Pendientes</h2>
+    <form method="get" class="actions" style="margin-bottom:1rem;">
+        <label for="region">Región</label>
+        <select id="region" name="region">
+            <option value="">Todas</option>
+            {% for region in regiones %}
+            <option value="{{ region }}" {% if region == filtro_region %}selected{% endif %}>{{ region }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrar</button>
+        {% if puede_csv %}
+        <a class="btn secondary" href="{{ url_for('export_pendientes') }}{% if filtro_region %}?region={{ filtro_region }}{% endif %}">Descargar CSV</a>
+        {% endif %}
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha captura</th>
+                <th>Tipo cliente</th>
+                <th>Tipo orden</th>
+                <th>Sucursal</th>
+                <th>Suscriptor</th>
+                <th>Estatus</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.fecha_captura.strftime('%Y-%m-%d') }}</td>
+                <td>{{ ticket.tipo_cliente }}</td>
+                <td>{{ ticket.tipo_orden }}</td>
+                <td>{{ ticket.sucursal_region }} - {{ ticket.sucursal_desc }}</td>
+                <td>{{ ticket.suscriptor }}</td>
+                <td>{{ ticket.estatus }}</td>
+                <td>
+                    <a class="btn secondary" href="{{ url_for('ticket_detalle', ticket_id=ticket.id) }}">Ver</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8">Sin resultados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Mega Escalaciones CCN{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body data-theme="empresarial">
+<header>
+    <div>
+        <strong>Mega Escalaciones CCN</strong>
+        {% if current_user.is_authenticated %}
+        <span class="badge">{{ current_user.nombre }}</span>
+        {% endif %}
+    </div>
+    {% if current_user.is_authenticated %}
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Inicio</a>
+        <a href="{{ url_for('pendientes') }}">Pendientes</a>
+        <a href="{{ url_for('ate_list') }}">ATE</a>
+        {% if current_user.is_authenticated and current_user.can_create_tickets %}
+        <a href="{{ url_for('nuevo_ticket') }}">Nuevo ticket</a>
+        {% endif %}
+        <a href="{{ url_for('reportes') }}">Reportes</a>
+    </nav>
+    {% endif %}
+    <div class="theme-selector">
+        <label for="theme">Tema:</label>
+        <select id="theme">
+            <option value="empresarial">Empresarial</option>
+            <option value="claro">Claro</option>
+            <option value="alto">Alto contraste</option>
+        </select>
+        <button type="button" class="secondary" onclick="window.history.back()">Regresar</button>
+        {% if current_user.is_authenticated %}
+        <form method="post" action="{{ url_for('logout') }}" style="display:inline;">
+            <button type="submit">Salir</button>
+        </form>
+        {% endif %}
+    </div>
+</header>
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<script>
+    const themeSelect = document.getElementById('theme');
+    const savedTheme = localStorage.getItem('mega-theme') || 'empresarial';
+    document.body.setAttribute('data-theme', savedTheme);
+    themeSelect.value = savedTheme;
+    themeSelect.addEventListener('change', () => {
+        const value = themeSelect.value;
+        document.body.setAttribute('data-theme', value);
+        localStorage.setItem('mega-theme', value);
+    });
+</script>
+</body>
+</html>

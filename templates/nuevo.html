@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo ticket | Mega Escalaciones CCN{% endblock %}
+{% block content %}
+<div class="card" style="max-width:700px; margin:0 auto;">
+    <h2>Nuevo ticket</h2>
+    <form method="post">
+        <label for="tipo_cliente">Tipo de cliente</label>
+        <select name="tipo_cliente" id="tipo_cliente" required>
+            <option value="">Selecciona...</option>
+            {% for opcion in ['residencial', 'negocio'] %}
+            <option value="{{ opcion }}" {% if form_data.tipo_cliente == opcion %}selected{% endif %}>{{ opcion|capitalize }}</option>
+            {% endfor %}
+        </select>
+        <label for="tipo_orden">Tipo de orden</label>
+        <input type="text" id="tipo_orden" name="tipo_orden" value="{{ form_data.tipo_orden }}" required>
+        <label for="sucursal_codigo">Código de sucursal</label>
+        <input type="text" id="sucursal_codigo" name="sucursal_codigo" value="{{ form_data.sucursal_codigo }}" required>
+        <label for="suscriptor">Suscriptor</label>
+        <input type="text" id="suscriptor" name="suscriptor" value="{{ form_data.suscriptor }}" required>
+        <label for="celular">Celular</label>
+        <input type="text" id="celular" name="celular" value="{{ form_data.celular }}">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones">{{ form_data.observaciones }}</textarea>
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+{% endblock %}

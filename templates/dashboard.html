@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Mega Escalaciones CCN{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Resumen</h2>
+    <p>Total pendientes (PEN/PRO/ESP): <strong>{{ resumen.total_pendientes }}</strong></p>
+    <p>Total PRO: <strong>{{ resumen.total_pro }}</strong></p>
+    <p>Total ESP: <strong>{{ resumen.total_esp }}</strong></p>
+</div>
+<div class="card">
+    <h3>Accesos rápidos</h3>
+    <div class="actions">
+        <a class="btn" href="{{ url_for('pendientes') }}">Pendientes</a>
+        <a class="btn" href="{{ url_for('ate_list') }}">ATE</a>
+        <a class="btn" href="{{ url_for('reportes') }}">Reportes</a>
+        {% if current_user.can_create_tickets %}
+        <a class="btn" href="{{ url_for('nuevo_ticket') }}">Nuevo ticket</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
