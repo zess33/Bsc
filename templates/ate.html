@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}ATE | Mega Escalaciones CCN{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Casos ATE</h2>
+    <form method="get" class="actions" style="margin-bottom:1rem;">
+        <label for="region">Región</label>
+        <select id="region" name="region">
+            <option value="">Todas</option>
+            {% for region in regiones %}
+            <option value="{{ region }}" {% if region == filtro_region %}selected{% endif %}>{{ region }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtrar</button>
+        {% if puede_csv %}
+        <a class="btn secondary" href="{{ url_for('export_ate') }}{% if filtro_region %}?region={{ filtro_region }}{% endif %}">Descargar CSV</a>
+        {% endif %}
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha captura</th>
+                <th>Tipo orden</th>
+                <th>Sucursal</th>
+                <th>Suscriptor</th>
+                <th>Última llamada</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.fecha_captura.strftime('%Y-%m-%d') }}</td>
+                <td>{{ ticket.tipo_orden }}</td>
+                <td>{{ ticket.sucursal_region }} - {{ ticket.sucursal_desc }}</td>
+                <td>{{ ticket.suscriptor }}</td>
+                <td>
+                    {% if ticket.ult_llamada_fecha %}
+                        {{ ticket.ult_llamada_fecha.strftime('%Y-%m-%d') }} {{ ticket.ult_llamada_hora or '' }}
+                    {% else %}-{% endif %}
+                </td>
+                <td class="actions">
+                    <a class="btn secondary" href="{{ url_for('ticket_detalle', ticket_id=ticket.id) }}">Ver</a>
+                    {% if current_user.is_admin %}
+                    <form method="post" action="{{ url_for('reabrir_ticket', ticket_id=ticket.id) }}">
+                        <button type="submit">Reabrir</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7">Sin resultados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
